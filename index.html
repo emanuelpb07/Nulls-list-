@@ -1,72 +1,2715 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Demonlist</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111;
-            color: white;
-        }
+<title>Nulls List</title>
 
-        header {
-            background: #1e1e1e;
-            padding: 25px;
-            text-align: center;
-        }
+<style>
 
-        header h1 {
-            margin: 0;
-            font-size: 40px;
-        }
+:root {
+    --background: #090b10;
+    --card: #11151d;
+    --card2: #171c26;
+    --text: #ffffff;
+    --muted: #9ba6b7;
+    --accent: #8b5cf6;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --border: #252c38;
+}
 
-        .level {
-            margin: 20px auto;
-            padding: 20px;
-            max-width: 700px;
-            background: #1c1c1c;
-            border-radius: 12px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .rank {
-            font-size: 25px;
-            font-weight: bold;
-        }
+body {
+    margin: 0;
+    background: linear-gradient(
+        180deg,
+        #080a0f,
+        #0d1118
+    );
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
 
-        .difficulty {
-            color: #ff4444;
-        }
-    </style>
+/* HEADER */
+
+header {
+    padding: 30px 15px;
+    text-align: center;
+    background: #0b0e14;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+
+    position: sticky;
+    top: 0;
+
+    background: #0b0e14ee;
+
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--border);
+
+    z-index: 10;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+
+    padding: 10px 14px;
+
+    background: var(--accent);
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button.secondary {
+    background: var(--card2);
+    border: 1px solid var(--border);
+}
+
+button.danger {
+    background: var(--danger);
+}
+
+/* MAIN */
+
+main {
+    max-width: 1100px;
+
+    margin: 25px auto;
+
+    padding: 0 15px;
+}
+
+/* VIEWS */
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+/* CARDS */
+
+.panel {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 18px;
+}
+
+/* LEVELS */
+
+.level {
+    display: grid;
+
+    grid-template-columns:
+        70px
+        190px
+        1fr;
+
+    gap: 16px;
+
+    align-items: center;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+}
+
+.rank {
+    font-size: 28px;
+
+    font-weight: 900;
+
+    text-align: center;
+}
+
+.cover {
+    width: 190px;
+
+    height: 110px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    background: #202633;
+}
+
+.level-name {
+    font-size: 23px;
+
+    font-weight: bold;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* CHIPS */
+
+.chips {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 10px;
+}
+
+.chip {
+    padding: 6px 9px;
+
+    border-radius: 999px;
+
+    background: #202633;
+
+    color: #dce3ef;
+
+    font-size: 13px;
+}
+
+/* FORMS */
+
+.form {
+    display: grid;
+
+    gap: 10px;
+}
+
+.row {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 10px;
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    border: 1px solid var(--border);
+
+    background: var(--card2);
+
+    color: white;
+
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+}
+
+.actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+}
+
+th {
+    color: #cbd5e1;
+}
+
+/* NOTICES */
+
+.notice {
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: #201b08;
+
+    color: #f4d67b;
+
+    margin-bottom: 12px;
+}
+
+.success {
+    color: var(--success);
+}
+
+.error {
+    color: #ff8585;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    .level {
+        grid-template-columns:
+            55px
+            1fr;
+    }
+
+    .cover {
+        width: 100%;
+
+        height: 160px;
+
+        grid-column: 1 / -1;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .level-name {
+        font-size: 20px;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
+
+<!-- ===================================== -->
+<!-- HEADER -->
+<!-- ===================================== -->
+
 <header>
-    <h1>🔥 MY DEMONLIST</h1>
-    <p>Geometry Dash Demon Ranking</p>
+
+    <h1>🔥 NULLS LIST</h1>
+
+    <p>
+        Geometry Dash Demon Ranking
+    </p>
+
 </header>
 
-<div class="level">
-    <div class="rank">#1 — Silent Clubstep</div>
-    <p>👤 Creator: YourName</p>
-    <p class="difficulty">💀 Extreme Demon</p>
-</div>
 
-<div class="level">
-    <div class="rank">#2 — Bloodbath</div>
-    <p>👤 Creator: Riot</p>
-    <p class="difficulty">💀 Extreme Demon</p>
-</div>
+<!-- ===================================== -->
+<!-- NAVIGATION -->
+<!-- ===================================== -->
 
-<div class="level">
-    <div class="rank">#3 — Artificial Ascent</div>
-    <p>👤 Creator: Team A</p>
-    <p class="difficulty">💀 Extreme Demon</p>
-</div>
+<nav>
+
+    <button onclick="showView('levels')">
+        💀 Demonlist
+    </button>
+
+    <button onclick="showView('leaderboard')">
+        🏆 Leaderboard
+    </button>
+
+    <button onclick="showView('records')">
+        🎮 Mis récords
+    </button>
+
+    <button onclick="showView('auth')">
+        👤 Cuenta
+    </button>
+
+    <button
+        id="adminButton"
+        class="secondary"
+        onclick="showView('admin')"
+        style="display:none;"
+    >
+        ⚙️ Admin
+    </button>
+
+</nav>
+
+
+<main>
+
+
+<!-- ===================================== -->
+<!-- DEMONLIST -->
+<!-- ===================================== -->
+
+<section
+    id="levels"
+    class="view active"
+>
+
+    <div class="panel">
+
+        <h2>
+            💀 Demonlist
+        </h2>
+
+        <input
+            id="search"
+            type="text"
+            placeholder="🔎 Buscar nivel..."
+            oninput="renderLevels()"
+        >
+
+    </div>
+
+
+    <div id="levelsList">
+
+        Cargando niveles...
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================== -->
+<!-- LEADERBOARD -->
+<!-- ===================================== -->
+
+<section
+    id="leaderboard"
+    class="view"
+>
+
+    <div class="panel">
+
+        <h2>
+            🏆 Leaderboard
+        </h2>
+
+        <p class="muted">
+            Ranking de jugadores según sus récords aprobados.
+        </p>
+
+    </div>
+
+
+    <div class="panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        #
+                    </th>
+
+                    <th>
+                        Jugador
+                    </th>
+
+                    <th>
+                        País
+                    </th>
+
+                    <th>
+                        Récords
+                    </th>
+
+                    <th>
+                        Puntos
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody
+                id="leaderboardBody"
+            >
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================== -->
+<!-- RECORDS -->
+<!-- ===================================== -->
+
+<section
+    id="records"
+    class="view"
+>
+
+    <div class="panel">
+
+        <h2>
+            🎮 Mis récords
+        </h2>
+
+        <div
+            id="recordsBox"
+        >
+
+            Inicia sesión para ver tus récords.
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        id="recordSubmitPanel"
+        class="panel"
+        style="display:none;"
+    >
+
+        <h2>
+            📹 Enviar récord
+        </h2>
+
+
+        <form
+            id="recordForm"
+            class="form"
+        >
+
+            <select
+                id="recordLevel"
+                required
+            >
+
+                <option value="">
+                    Selecciona un nivel
+                </option>
+
+            </select>
+
+
+            <input
+                id="recordPercentage"
+                type="number"
+                min="1"
+                max="100"
+                placeholder="Porcentaje"
+                required
+            >
+
+
+            <input
+                id="recordFPS"
+                type="number"
+                min="1"
+                placeholder="FPS"
+            >
+
+
+            <input
+                id="recordVideo"
+                type="url"
+                placeholder="URL del video"
+                required
+            >
+
+
+            <button
+                type="submit"
+            >
+                📤 Enviar récord
+            </button>
+
+
+            <p
+                id="recordMessage"
+            ></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================== -->
+<!-- LOGIN / REGISTRO -->
+<!-- ===================================== -->
+
+<section
+    id="auth"
+    class="view"
+>
+
+
+    <div
+        class="panel"
+        id="accountBox"
+    >
+
+        <h2>
+            👤 Cuenta
+        </h2>
+
+        <p>
+            No has iniciado sesión.
+        </p>
+
+    </div>
+
+
+
+    <div
+        class="panel"
+        id="authForm"
+    >
+
+        <h2>
+            🔐 Crear cuenta
+        </h2>
+
+
+        <div class="form">
+
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Email"
+            >
+
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Contraseña"
+            >
+
+
+            <div class="row">
+
+
+                <input
+                    id="username"
+                    placeholder="Nombre de usuario"
+                >
+
+
+                <select
+                    id="country"
+                >
+
+                    <option value="">
+                        🌎 Selecciona tu país
+                    </option>
+
+                    <option value="CO">
+                        🇨🇴 Colombia
+                    </option>
+
+                    <option value="MX">
+                        🇲🇽 México
+                    </option>
+
+                    <option value="AR">
+                        🇦🇷 Argentina
+                    </option>
+
+                    <option value="CL">
+                        🇨🇱 Chile
+                    </option>
+
+                    <option value="PE">
+                        🇵🇪 Perú
+                    </option>
+
+                    <option value="ES">
+                        🇪🇸 España
+                    </option>
+
+                    <option value="US">
+                        🇺🇸 Estados Unidos
+                    </option>
+
+                    <option value="OTHER">
+                        🌎 Otro
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+            <div class="actions">
+
+
+                <button
+                    onclick="signUp()"
+                >
+                    Crear cuenta
+                </button>
+
+
+                <button
+                    class="secondary"
+                    onclick="signIn()"
+                >
+                    Iniciar sesión
+                </button>
+
+
+            </div>
+
+
+            <p
+                id="authMessage"
+            ></p>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================== -->
+<!-- ADMIN -->
+<!-- ===================================== -->
+
+<section
+    id="admin"
+    class="view"
+>
+
+
+    <div class="panel">
+
+        <h2>
+            ⚙️ Administración
+        </h2>
+
+
+        <div class="notice">
+
+            Solo los administradores pueden utilizar
+            este panel.
+
+        </div>
+
+
+        <form
+            id="levelForm"
+            class="form"
+        >
+
+
+            <input
+                id="editId"
+                type="hidden"
+            >
+
+
+            <div class="row">
+
+
+                <input
+                    id="levelName"
+                    placeholder="Nombre del nivel"
+                    required
+                >
+
+
+                <input
+                    id="levelPosition"
+                    type="number"
+                    min="1"
+                    placeholder="Posición"
+                    required
+                >
+
+
+            </div>
+
+
+            <div class="row">
+
+
+                <input
+                    id="levelCreator"
+                    placeholder="Creador"
+                    required
+                >
+
+
+                <input
+                    id="levelVerifier"
+                    placeholder="Verificador"
+                    required
+                >
+
+
+            </div>
+
+
+            <input
+                id="levelVerification"
+                type="url"
+                placeholder="URL de verificación"
+                required
+            >
+
+
+            <input
+                id="levelCover"
+                type="url"
+                placeholder="URL de portada"
+                required
+            >
+
+
+            <div class="actions">
+
+
+                <button
+                    type="submit"
+                >
+                    💾 Guardar nivel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="clearLevelForm()"
+                >
+                    Cancelar
+                </button>
+
+
+            </div>
+
+
+            <p
+                id="adminMessage"
+            ></p>
+
+
+        </form>
+
+    </div>
+
+
+
+    <div class="panel">
+
+        <h2>
+            📋 Administrar niveles
+        </h2>
+
+
+        <div
+            id="adminLevels"
+        >
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- ===================================== -->
+<!-- SUPABASE -->
+<!-- ===================================== -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+
+
+<script>
+
+
+/*
+===========================================
+CONFIGURACIÓN SUPABASE
+===========================================
+*/
+
+
+const SUPABASE_URL =
+"https://kvbmwzocyedjzwcvtgux.supabase.co";
+
+
+const SUPABASE_KEY =
+"sb_publishable_7QBuYq1M-U8qCzcBpSowrg_MRg0pHVw";
+
+
+const supabaseClient =
+supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+
+/*
+===========================================
+VARIABLES
+===========================================
+*/
+
+
+let currentUser = null;
+
+let levels = [];
+
+
+
+/*
+===========================================
+INICIAR
+===========================================
+*/
+
+
+async function init() {
+
+
+    const session =
+        await supabaseClient.auth.getSession();
+
+
+    currentUser =
+        session.data.session?.user || null;
+
+
+    updateAccountUI();
+
+
+    await loadLevels();
+
+
+    await loadLeaderboard();
+
+
+    await loadRecords();
+
+
+    supabaseClient.auth.onAuthStateChange(
+        async function(event, session) {
+
+
+            currentUser =
+                session?.user || null;
+
+
+            updateAccountUI();
+
+
+            await loadRecords();
+
+
+        }
+    );
+
+
+}
+
+
+
+/*
+===========================================
+CAMBIAR SECCIÓN
+===========================================
+*/
+
+
+function showView(viewName) {
+
+
+    document
+        .querySelectorAll(".view")
+        .forEach(
+            function(view) {
+
+                view.classList.remove("active");
+
+            }
+        );
+
+
+    const selected =
+        document.getElementById(viewName);
+
+
+    if(selected) {
+
+        selected.classList.add("active");
+
+    }
+
+
+    if(viewName === "leaderboard") {
+
+        loadLeaderboard();
+
+    }
+
+
+    if(viewName === "records") {
+
+        loadRecords();
+
+    }
+
+
+    if(viewName === "admin") {
+
+        loadAdminLevels();
+
+    }
+
+}
+
+
+
+/*
+===========================================
+ESCAPAR HTML
+===========================================
+*/
+
+
+function escapeHTML(text) {
+
+
+    return String(text || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+
+/*
+===========================================
+URL SEGURA
+===========================================
+*/
+
+
+function safeURL(url) {
+
+
+    if(
+        typeof url === "string" &&
+        (
+            url.startsWith("https://") ||
+            url.startsWith("http://")
+        )
+    ) {
+
+        return url;
+
+    }
+
+
+    return "#";
+
+}
+
+
+
+/*
+===========================================
+CUENTA
+===========================================
+*/
+
+
+function updateAccountUI() {
+
+
+    const accountBox =
+        document.getElementById(
+            "accountBox"
+        );
+
+
+    const adminButton =
+        document.getElementById(
+            "adminButton"
+        );
+
+
+    if(!currentUser) {
+
+
+        accountBox.innerHTML = `
+
+            <h2>
+                👤 Cuenta
+            </h2>
+
+            <p>
+                No has iniciado sesión.
+            </p>
+
+        `;
+
+
+        adminButton.style.display =
+            "none";
+
+
+        document
+            .getElementById(
+                "recordSubmitPanel"
+            )
+            .style.display =
+            "none";
+
+
+        return;
+
+    }
+
+
+
+    const username =
+        currentUser
+            .user_metadata
+            ?.username ||
+        currentUser.email;
+
+
+
+    accountBox.innerHTML = `
+
+        <h2>
+            👋 ${escapeHTML(username)}
+        </h2>
+
+        <p class="muted">
+
+            ${escapeHTML(currentUser.email)}
+
+        </p>
+
+        <button
+            class="danger"
+            onclick="signOut()"
+        >
+
+            Cerrar sesión
+
+        </button>
+
+    `;
+
+
+
+    document
+        .getElementById(
+            "recordSubmitPanel"
+        )
+        .style.display =
+        "block";
+
+
+
+    /*
+    IMPORTANTE:
+    El rol definitivo debe comprobarse
+    también mediante RLS en Supabase.
+    */
+
+
+    checkAdmin();
+
+}
+
+
+
+/*
+===========================================
+REGISTRO
+===========================================
+*/
+
+
+async function signUp() {
+
+
+    const email =
+        document
+        .getElementById("email")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+
+    const username =
+        document
+        .getElementById("username")
+        .value
+        .trim();
+
+
+    const country =
+        document
+        .getElementById("country")
+        .value;
+
+
+    const message =
+        document
+        .getElementById(
+            "authMessage"
+        );
+
+
+    if(
+        !email ||
+        !password ||
+        !username ||
+        !country
+    ) {
+
+
+        message.className =
+            "error";
+
+
+        message.textContent =
+            "Completa todos los campos.";
+
+
+        return;
+
+    }
+
+
+
+    const result =
+        await supabaseClient.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+
+                data: {
+
+                    username:
+                        username,
+
+                    country_code:
+                        country
+
+                }
+
+            }
+
+        });
+
+
+
+    if(result.error) {
+
+
+        message.className =
+            "error";
+
+
+        message.textContent =
+            result.error.message;
+
+
+        return;
+
+    }
+
+
+
+    message.className =
+        "success";
+
+
+    message.textContent =
+        "Cuenta creada correctamente. Revisa tu email si la confirmación está activada.";
+
+}
+
+
+
+/*
+===========================================
+LOGIN
+===========================================
+*/
+
+
+async function signIn() {
+
+
+    const email =
+        document
+        .getElementById("email")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+
+    const message =
+        document
+        .getElementById(
+            "authMessage"
+        );
+
+
+    const result =
+        await supabaseClient.auth
+        .signInWithPassword({
+
+            email: email,
+
+            password: password
+
+        });
+
+
+
+    if(result.error) {
+
+
+        message.className =
+            "error";
+
+
+        message.textContent =
+            result.error.message;
+
+
+        return;
+
+    }
+
+
+
+    message.className =
+        "success";
+
+
+    message.textContent =
+        "¡Sesión iniciada! 🔥";
+
+}
+
+
+
+/*
+===========================================
+LOGOUT
+===========================================
+*/
+
+
+async function signOut() {
+
+
+    await supabaseClient.auth.signOut();
+
+
+    currentUser =
+        null;
+
+
+    showView("levels");
+
+}
+
+
+
+/*
+===========================================
+NIVELES
+===========================================
+*/
+
+
+async function loadLevels() {
+
+
+    const result =
+        await supabaseClient
+        .from("levels")
+        .select("*")
+        .order(
+            "position",
+            {
+                ascending: true
+            }
+        );
+
+
+    if(result.error) {
+
+
+        document
+            .getElementById(
+                "levelsList"
+            )
+            .innerHTML = `
+
+                <div class="panel">
+
+                    ❌ Error cargando niveles:
+
+                    ${escapeHTML(
+                        result.error.message
+                    )}
+
+                </div>
+
+            `;
+
+
+        return;
+
+    }
+
+
+
+    levels =
+        result.data || [];
+
+
+    renderLevels();
+
+
+    updateRecordLevelSelect();
+
+
+    loadAdminLevels();
+
+}
+
+
+
+/*
+===========================================
+MOSTRAR NIVELES
+===========================================
+*/
+
+
+function renderLevels() {
+
+
+    const container =
+        document
+        .getElementById(
+            "levelsList"
+        );
+
+
+    const search =
+        document
+        .getElementById(
+            "search"
+        )
+        .value
+        .toLowerCase();
+
+
+    const filtered =
+        levels.filter(
+            function(level) {
+
+                return level.name
+                    .toLowerCase()
+                    .includes(search);
+
+            }
+        );
+
+
+
+    if(filtered.length === 0) {
+
+
+        container.innerHTML = `
+
+            <div class="panel">
+
+                No hay niveles.
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    container.innerHTML =
+        filtered
+        .map(
+            function(level) {
+
+
+                return `
+
+                <article class="level">
+
+
+                    <div class="rank">
+
+                        #${level.position}
+
+                    </div>
+
+
+
+                    <img
+
+                        class="cover"
+
+                        src="${safeURL(
+                            level.cover_url
+                        )}"
+
+                        alt="Portada"
+
+                    >
+
+
+
+                    <div>
+
+
+                        <div class="level-name">
+
+                            ${escapeHTML(
+                                level.name
+                            )}
+
+                        </div>
+
+
+
+                        <div class="chips">
+
+
+                            <span class="chip">
+
+                                👤 Creador:
+
+                                ${escapeHTML(
+                                    level.creator
+                                )}
+
+                            </span>
+
+
+
+                            <span class="chip">
+
+                                ✅ Verificador:
+
+                                ${escapeHTML(
+                                    level.verifier
+                                )}
+
+                            </span>
+
+
+
+                            <span class="chip">
+
+                                🆔 ID:
+
+                                ${level.gd_id}
+
+                            </span>
+
+
+                        </div>
+
+
+
+                        <div class="actions">
+
+
+                            <a
+
+                                href="${safeURL(
+                                    level.verification_url
+                                )}"
+
+                                target="_blank"
+
+                                rel="noopener"
+
+                            >
+
+                                <button>
+
+                                    ▶️ Verificación
+
+                                </button>
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </article>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+
+/*
+===========================================
+LEADERBOARD
+===========================================
+*/
+
+
+async function loadLeaderboard() {
+
+
+    const result =
+        await supabaseClient
+        .from("leaderboard")
+        .select("*")
+        .order(
+            "points",
+            {
+                ascending: false
+            }
+        );
+
+
+    const body =
+        document
+        .getElementById(
+            "leaderboardBody"
+        );
+
+
+    if(result.error) {
+
+
+        body.innerHTML = `
+
+            <tr>
+
+                <td colspan="5">
+
+                    ${escapeHTML(
+                        result.error.message
+                    )}
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    body.innerHTML =
+        (result.data || [])
+        .map(
+            function(player,index) {
+
+
+                return `
+
+                <tr>
+
+
+                    <td>
+
+                        ${index + 1}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHTML(
+                            player.username
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHTML(
+                            player.country_code
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${player.approved_records}
+
+                    </td>
+
+
+                    <td>
+
+                        ${player.points}
+
+                    </td>
+
+
+                </tr>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+
+/*
+===========================================
+RECORDS
+===========================================
+*/
+
+
+async function loadRecords() {
+
+
+    const box =
+        document
+        .getElementById(
+            "recordsBox"
+        );
+
+
+    if(!currentUser) {
+
+
+        box.innerHTML = `
+
+            <p>
+
+                🔒 Inicia sesión para
+                ver tus récords.
+
+            </p>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    const result =
+        await supabaseClient
+        .from("records")
+        .select(`
+
+            *,
+
+            levels (
+                name,
+                position
+
+            )
+
+        `)
+        .eq(
+            "player_id",
+            currentUser.id
+        )
+        .order(
+            "submitted_at",
+            {
+                ascending: false
+            }
+        );
+
+
+
+    if(result.error) {
+
+
+        box.innerHTML =
+            `<p class="error">
+
+                ${escapeHTML(
+                    result.error.message
+                )}
+
+            </p>`;
+
+
+        return;
+
+    }
+
+
+
+    if(
+        !result.data ||
+        result.data.length === 0
+    ) {
+
+
+        box.innerHTML = `
+
+            <p>
+
+                Todavía no tienes récords.
+
+            </p>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    box.innerHTML =
+        result.data
+        .map(
+            function(record) {
+
+
+                return `
+
+                <div class="panel">
+
+
+                    <h3>
+
+                        #${record.levels?.position || "?"}
+
+                        —
+
+                        ${escapeHTML(
+                            record.levels?.name ||
+                            "Nivel"
+                        )}
+
+                    </h3>
+
+
+                    <p>
+
+                        📊
+
+                        ${record.percentage}%
+
+                    </p>
+
+
+                    <p>
+
+                        Estado:
+
+                        ${escapeHTML(
+                            record.status
+                        )}
+
+                    </p>
+
+
+                </div>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+
+/*
+===========================================
+SELECT DE NIVELES PARA RÉCORDS
+===========================================
+*/
+
+
+function updateRecordLevelSelect() {
+
+
+    const select =
+        document
+        .getElementById(
+            "recordLevel"
+        );
+
+
+    select.innerHTML = `
+
+        <option value="">
+
+            Selecciona un nivel
+
+        </option>
+
+    `;
+
+
+
+    levels.forEach(
+        function(level) {
+
+
+            select.innerHTML += `
+
+                <option
+                    value="${level.id}"
+                >
+
+                    #${level.position}
+                    —
+                    ${escapeHTML(
+                        level.name
+                    )}
+
+                </option>
+
+            `;
+
+        }
+    );
+
+}
+
+
+
+/*
+===========================================
+ENVIAR RÉCORD
+===========================================
+*/
+
+
+document
+.getElementById("recordForm")
+.addEventListener(
+    "submit",
+    async function(event) {
+
+
+        event.preventDefault();
+
+
+        if(!currentUser) {
+
+
+            return;
+
+        }
+
+
+
+        const levelId =
+            document
+            .getElementById(
+                "recordLevel"
+            )
+            .value;
+
+
+        const percentage =
+            Number(
+                document
+                .getElementById(
+                    "recordPercentage"
+                )
+                .value
+            );
+
+
+        const fpsValue =
+            document
+            .getElementById(
+                "recordFPS"
+            )
+            .value;
+
+
+        const video =
+            document
+            .getElementById(
+                "recordVideo"
+            )
+            .value
+            .trim();
+
+
+        const message =
+            document
+            .getElementById(
+                "recordMessage"
+            );
+
+
+
+        const result =
+            await supabaseClient
+            .from("records")
+            .insert({
+
+                player_id:
+                    currentUser.id,
+
+                level_id:
+                    levelId,
+
+                percentage:
+                    percentage,
+
+                fps:
+                    fpsValue
+                    ? Number(fpsValue)
+                    : null,
+
+                video_url:
+                    video,
+
+                status:
+                    "pending"
+
+            });
+
+
+
+        if(result.error) {
+
+
+            message.className =
+                "error";
+
+
+            message.textContent =
+                result.error.message;
+
+
+            return;
+
+        }
+
+
+
+        message.className =
+            "success";
+
+
+        message.textContent =
+            "Récord enviado para revisión. 🔥";
+
+
+        document
+        .getElementById(
+            "recordForm"
+        )
+        .reset();
+
+
+        loadRecords();
+
+    }
+);
+
+
+
+/*
+===========================================
+ADMIN
+===========================================
+*/
+
+
+async function checkAdmin() {
+
+
+    if(!currentUser) {
+
+
+        document
+        .getElementById(
+            "adminButton"
+        )
+        .style.display =
+        "none";
+
+
+        return;
+
+    }
+
+
+
+    const result =
+        await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq(
+            "id",
+            currentUser.id
+        )
+        .single();
+
+
+
+    if(
+        !result.error &&
+        result.data?.role === "admin"
+    ) {
+
+
+        document
+        .getElementById(
+            "adminButton"
+        )
+        .style.display =
+        "inline-block";
+
+    }
+
+}
+
+
+
+/*
+===========================================
+ADMIN - LISTA
+===========================================
+*/
+
+
+async function loadAdminLevels() {
+
+
+    const container =
+        document
+        .getElementById(
+            "adminLevels"
+        );
+
+
+    if(!currentUser) {
+
+
+        container.innerHTML =
+            "<p>Inicia sesión.</p>";
+
+
+        return;
+
+    }
+
+
+
+    const admin =
+        await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq(
+            "id",
+            currentUser.id
+        )
+        .single();
+
+
+
+    if(
+        admin.error ||
+        admin.data?.role !== "admin"
+    ) {
+
+
+        container.innerHTML = `
+
+            <p class="error">
+
+                🚫 No tienes permisos
+                de administrador.
+
+            </p>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    container.innerHTML =
+        levels
+        .map(
+            function(level) {
+
+
+                return `
+
+                <div class="panel">
+
+
+                    <b>
+
+                        #${level.position}
+
+                        —
+
+                        ${escapeHTML(
+                            level.name
+                        )}
+
+                    </b>
+
+
+
+                    <div class="actions">
+
+
+                        <button
+                            onclick="editLevel(
+                                ${level.id}
+                            )"
+                        >
+
+                            ✏️ Editar
+
+                        </button>
+
+
+
+                        <button
+                            class="danger"
+                            onclick="deleteLevel(
+                                ${level.id}
+                            )"
+                        >
+
+                            🗑️ Eliminar
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+                `;
+
+            }
+        )
+        .join("");
+
+}
+
+
+
+/*
+===========================================
+EDITAR NIVEL
+===========================================
+*/
+
+
+function editLevel(id) {
+
+
+    const level =
+        levels.find(
+            function(item) {
+
+                return item.id === id;
+
+            }
+        );
+
+
+    if(!level) {
+
+        return;
+
+    }
+
+
+
+    document
+    .getElementById(
+        "editId"
+    )
+    .value =
+        level.id;
+
+
+    document
+    .getElementById(
+        "levelName"
+    )
+    .value =
+        level.name;
+
+
+    document
+    .getElementById(
+        "levelPosition"
+    )
+    .value =
+        level.position;
+
+
+    document
+    .getElementById(
+        "levelCreator"
+    )
+    .value =
+        level.creator;
+
+
+    document
+    .getElementById(
+        "levelVerifier"
+    )
+    .value =
+        level.verifier;
+
+
+    document
+    .getElementById(
+        "levelVerification"
+    )
+    .value =
+        level.verification_url;
+
+
+    document
+    .getElementById(
+        "levelCover"
+    )
+    .value =
+        level.cover_url;
+
+
+    showView("admin");
+
+}
+
+
+
+/*
+===========================================
+GUARDAR NIVEL
+===========================================
+*/
+
+
+document
+.getElementById(
+    "levelForm"
+)
+.addEventListener(
+    "submit",
+    async function(event) {
+
+
+        event.preventDefault();
+
+
+
+        if(!currentUser) {
+
+
+            return;
+
+        }
+
+
+
+        const id =
+            document
+            .getElementById(
+                "editId"
+            )
+            .value;
+
+
+
+        const data = {
+
+
+            name:
+                document
+                .getElementById(
+                    "levelName"
+                )
+                .value
+                .trim(),
+
+
+            gd_id:
+                Number(
+                    prompt(
+                        "ID de Geometry Dash:",
+                        "0"
+                    )
+                ),
+
+
+            position:
+                Number(
+                    document
+                    .getElementById(
+                        "levelPosition"
+                    )
+                    .value
+                ),
+
+
+            creator:
+                document
+                .getElementById(
+                    "levelCreator"
+                )
+                .value
+                .trim(),
+
+
+            verifier:
+                document
+                .getElementById(
+                    "levelVerifier"
+                )
+                .value
+                .trim(),
+
+
+            verification_url:
+                document
+                .getElementById(
+                    "levelVerification"
+                )
+                .value
+                .trim(),
+
+
+            cover_url:
+                document
+                .getElementById(
+                    "levelCover"
+                )
+                .value
+                .trim()
+
+        };
+
+
+
+        let result;
+
+
+
+        if(id) {
+
+
+            result =
+                await supabaseClient
+                .from("levels")
+                .update(data)
+                .eq(
+                    "id",
+                    id
+                );
+
+
+        } else {
+
+
+            result =
+                await supabaseClient
+                .from("levels")
+                .insert(data);
+
+
+        }
+
+
+
+        const message =
+            document
+            .getElementById(
+                "adminMessage"
+            );
+
+
+
+        if(result.error) {
+
+
+            message.className =
+                "error";
+
+
+            message.textContent =
+                result.error.message;
+
+
+            return;
+
+        }
+
+
+
+        message.className =
+            "success";
+
+
+        message.textContent =
+            "Nivel guardado correctamente. 🔥";
+
+
+        clearLevelForm();
+
+
+        await loadLevels();
+
+
+        await loadAdminLevels();
+
+    }
+);
+
+
+
+/*
+===========================================
+ELIMINAR NIVEL
+===========================================
+*/
+
+
+async function deleteLevel(id) {
+
+
+    const confirmDelete =
+        confirm(
+            "¿Seguro que quieres eliminar este nivel?"
+        );
+
+
+    if(!confirmDelete) {
+
+        return;
+
+    }
+
+
+
+    const result =
+        await supabaseClient
+        .from("levels")
+        .delete()
+        .eq(
+            "id",
+            id
+        );
+
+
+
+    if(result.error) {
+
+
+        alert(
+            result.error.message
+        );
+
+
+        return;
+
+    }
+
+
+
+    await loadLevels();
+
+
+    await loadAdminLevels();
+
+}
+
+
+
+/*
+===========================================
+LIMPIAR FORMULARIO
+===========================================
+*/
+
+
+function clearLevelForm() {
+
+
+    document
+    .getElementById(
+        "levelForm"
+    )
+    .reset();
+
+
+    document
+    .getElementById(
+        "editId"
+    )
+    .value = "";
+
+}
+
+
+
+/*
+===========================================
+INICIAR TODO
+===========================================
+*/
+
+
+init();
+
+
+</script>
+
 
 </body>
-</html>
+
+    </html>
